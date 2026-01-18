@@ -1,0 +1,3 @@
+MODEL_PATH = "models/"
+TEST_SIZE = 0.2
+RANDOM_STATE = 42
