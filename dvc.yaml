@@ -1,0 +1,9 @@
+stages:
+  preprocess:
+    cmd: uv run -m src.data.preprocess
+    deps:
+      - data/raw/winequality-red.csv
+      - src/data/preprocess.py
+    outs:
+      - data/preprocessed/train.csv
+      - data/preprocessed/test.csv
