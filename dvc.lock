@@ -1,0 +1,42 @@
+schema: '2.0'
+stages:
+  preprocess:
+    cmd: uv run -m src.data.preprocess
+    deps:
+    - path: data/raw/winequality-red.csv
+      hash: md5
+      md5: 2daeecee174368f8a33b82c8cccae3a5
+      size: 84199
+    - path: src/data/preprocess.py
+      hash: md5
+      md5: 841afb2186c6fb6c33ab4186e8b3f237
+      size: 1108
+    outs:
+    - path: data/preprocessed/test.csv
+      hash: md5
+      md5: e4f447a2ead735bb8c88aad81d1bc868
+      size: 18832
+    - path: data/preprocessed/train.csv
+      hash: md5
+      md5: 14b7c7bb275c5b1aab0fcfccbfacd0a9
+      size: 74914
+  train:
+    cmd: uv run -m src.train.train
+    deps:
+    - path: data/preprocessed/test.csv
+      hash: md5
+      md5: e4f447a2ead735bb8c88aad81d1bc868
+      size: 18832
+    - path: data/preprocessed/train.csv
+      hash: md5
+      md5: 14b7c7bb275c5b1aab0fcfccbfacd0a9
+      size: 74914
+    - path: src/train/train.py
+      hash: md5
+      md5: 235ee0c0e57b23335cab002632ab3ac9
+      size: 1421
+    outs:
+    - path: artifacts/model_rf.joblib
+      hash: md5
+      md5: f974e6079533bafd7148bbd0351f9c50
+      size: 3432305

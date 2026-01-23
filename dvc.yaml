@@ -7,3 +7,11 @@ stages:
     outs:
       - data/preprocessed/train.csv
       - data/preprocessed/test.csv
+  train:
+      cmd: uv run -m src.train.train
+      deps:
+        - data/preprocessed/train.csv
+        - data/preprocessed/test.csv
+        - src/train/train.py
+      outs:
+        - artifacts/model_rf.joblib
